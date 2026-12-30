@@ -11,6 +11,14 @@
 
 Your Samsung TV as a device in Home Assistant. Works with TVs running [Quiet Home](https://github.com/mb26-dev/quiet-tizen-glasshouse), the home screen replacement for Samsung Tizen TVs.
 
+## 📸 Screenshots
+
+| Controls | Diagnostics |
+|---|---|
+| <img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/controls.png" width="520" alt="Controls"> | <img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/diagnostics.png" width="300" alt="Diagnostics"> |
+
+The TV side (dashboard, screensaver, phone web page) is shown in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse).
+
 ## What you get
 
 - **Sensors:** what is on screen (Quiet Home or which HDMI input), system load, memory, swap, free storage, Wi-Fi signal, Quiet Home memory, last boot.

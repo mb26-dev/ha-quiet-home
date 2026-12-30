@@ -73,7 +73,7 @@ SENSORS: tuple[QhSensorDescription, ...] = (
     QhSensorDescription(
         key="app_memory", icon="mdi:application-cog", native_unit_of_measurement=UnitOfInformation.MEGABYTES,
         device_class=SensorDeviceClass.DATA_SIZE, state_class=SensorStateClass.MEASUREMENT, entity_category=EntityCategory.DIAGNOSTIC,
-        value=lambda d: (d.get("qh") or {}).get("rss"),
+        suggested_display_precision=0, value=lambda d: (d.get("qh") or {}).get("rss"),
     ),
     QhSensorDescription(
         key="last_boot", device_class=SensorDeviceClass.TIMESTAMP, entity_category=EntityCategory.DIAGNOSTIC, value=_boot,
