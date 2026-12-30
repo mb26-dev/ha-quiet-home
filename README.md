@@ -23,7 +23,7 @@ Your Samsung TV as a device in Home Assistant. Works with TVs running [Quiet Hom
 
 Quiet Home turns the Samsung home screen into a Home Assistant dashboard. This integration is the Home Assistant side of it.
 
-<img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/dashboard.jpg?v=20261230b" width="860" alt="TV dashboard">
+<img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/dashboard-2026-12.jpg" width="860" alt="TV dashboard">
 
 | Question from Home Assistant, answered with the remote | Screensaver |
 |---|---|
@@ -31,7 +31,7 @@ Quiet Home turns the Samsung home screen into a Home Assistant dashboard. This i
 
 | Phone web page | |
 |---|---|
-| <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/web-phone.jpg?v=20261230b" width="260" alt="Phone web page"> | Dashboard with live data from Home Assistant, doorbell camera popup, questions with answers, quick controls for lights and AC over any input, sleep timer, photo screensaver and a phone web page with remote, apps and metrics. More in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse). |
+| <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/web-phone-2026-12.jpg" width="260" alt="Phone web page"> | Dashboard with live data from Home Assistant, doorbell camera popup, questions with answers, quick controls for lights and AC over any input, sleep timer, photo screensaver and a phone web page with remote, apps and metrics. More in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse). |
 
 ## What you get
 
