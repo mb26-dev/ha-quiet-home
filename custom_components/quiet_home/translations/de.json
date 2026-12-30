@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Samsung-TV hinzufügen",
+        "description": "Auf dem TV muss Quiet Home mit LAN-Schlüssel laufen (lan_key in quiet-home-ha.json).",
+        "data": {
+          "host": "TV-Adresse",
+          "port": "Port",
+          "key": "LAN-Schlüssel"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname des TVs",
+          "port": "LAN-Port von Quiet Home, normalerweise 8140",
+          "key": "lan_key aus quiet-home-ha.json auf dem TV"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer LAN-Schlüssel",
+        "data": {
+          "key": "LAN-Schlüssel"
+        }
+      },
+      "reconfigure": {
+        "title": "TV-Einstellungen ändern",
+        "data": {
+          "host": "TV-Adresse",
+          "port": "Port",
+          "key": "LAN-Schlüssel"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der TV antwortet nicht. Ist er an und läuft Quiet Home?",
+      "invalid_auth": "Der TV lehnt den Schlüssel ab."
+    },
+    "abort": {
+      "already_configured": "Dieser TV ist schon eingerichtet.",
+      "reauth_successful": "Schlüssel aktualisiert.",
+      "reconfigure_successful": "Einstellungen aktualisiert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "source": {
+        "name": "Auf dem Bildschirm"
+      },
+      "load": {
+        "name": "Systemlast"
+      },
+      "memory": {
+        "name": "Speicher belegt"
+      },
+      "swap": {
+        "name": "Swap belegt"
+      },
+      "storage_free": {
+        "name": "Speicher frei"
+      },
+      "wifi_signal": {
+        "name": "WLAN-Signal"
+      },
+      "app_memory": {
+        "name": "Quiet Home Speicher"
+      },
+      "last_boot": {
+        "name": "Letzter Start"
+      }
+    },
+    "binary_sensor": {
+      "on_screen": {
+        "name": "Quiet Home vorne"
+      },
+      "screensaver": {
+        "name": "Bildschirmschoner"
+      },
+      "ha_link": {
+        "name": "Verbindung zu Home Assistant"
+      }
+    },
+    "button": {
+      "show_home": {
+        "name": "Quiet Home zeigen"
+      },
+      "screensaver": {
+        "name": "Bildschirmschoner starten"
+      },
+      "cameras": {
+        "name": "Kameras zeigen"
+      },
+      "test_popup": {
+        "name": "Test-Popup"
+      },
+      "reload_dashboard": {
+        "name": "Dashboard neu laden"
+      },
+      "restart": {
+        "name": "Quiet Home neu starten"
+      }
+    },
+    "select": {
+      "input": {
+        "name": "Eingang"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Lautstärke"
+      },
+      "brightness": {
+        "name": "Helligkeit"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "name": "Popup auf dem TV zeigen",
+      "description": "Zeigt eine Meldung über allem, was gerade läuft, auch über HDMI und Apps.",
+      "fields": {
+        "message": {
+          "name": "Meldung",
+          "description": "Text der Meldung."
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Überschrift, Standard Home Assistant."
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Akzentfarbe als Hex, z. B. #e8c04a."
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Sekunden auf dem Bildschirm."
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Nur dieser TV (Standard: alle)."
+        }
+      }
+    }
+  }
+}

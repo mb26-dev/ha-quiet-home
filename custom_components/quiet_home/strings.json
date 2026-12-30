@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add your Samsung TV",
+        "description": "Quiet Home must run on the TV with a LAN key set (lan_key in quiet-home-ha.json).",
+        "data": {
+          "host": "TV address",
+          "port": "Port",
+          "key": "LAN key"
+        },
+        "data_description": {
+          "host": "IP address or host name of the TV",
+          "port": "Quiet Home LAN port, 8140 unless you changed it",
+          "key": "The lan_key from the TV's quiet-home-ha.json"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New LAN key",
+        "data": {
+          "key": "LAN key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change TV settings",
+        "data": {
+          "host": "TV address",
+          "port": "Port",
+          "key": "LAN key"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The TV did not answer. Is it on and is Quiet Home running?",
+      "invalid_auth": "The TV refused the key."
+    },
+    "abort": {
+      "already_configured": "This TV is already set up.",
+      "reauth_successful": "Key updated.",
+      "reconfigure_successful": "Settings updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "source": {
+        "name": "On screen"
+      },
+      "load": {
+        "name": "System load"
+      },
+      "memory": {
+        "name": "Memory used"
+      },
+      "swap": {
+        "name": "Swap used"
+      },
+      "storage_free": {
+        "name": "Storage free"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "app_memory": {
+        "name": "Quiet Home memory"
+      },
+      "last_boot": {
+        "name": "Last boot"
+      }
+    },
+    "binary_sensor": {
+      "on_screen": {
+        "name": "Quiet Home in front"
+      },
+      "screensaver": {
+        "name": "Screensaver"
+      },
+      "ha_link": {
+        "name": "Home Assistant link"
+      }
+    },
+    "button": {
+      "show_home": {
+        "name": "Show Quiet Home"
+      },
+      "screensaver": {
+        "name": "Start screensaver"
+      },
+      "cameras": {
+        "name": "Show cameras"
+      },
+      "test_popup": {
+        "name": "Test popup"
+      },
+      "reload_dashboard": {
+        "name": "Reload dashboard"
+      },
+      "restart": {
+        "name": "Restart Quiet Home"
+      }
+    },
+    "select": {
+      "input": {
+        "name": "Input"
+      }
+    },
+    "number": {
+      "volume": {
+        "name": "Volume"
+      },
+      "brightness": {
+        "name": "Brightness"
+      }
+    }
+  },
+  "services": {
+    "notify": {
+      "name": "Show popup on TV",
+      "description": "Shows a message over whatever is on screen, also over HDMI inputs and apps.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Text of the popup."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Headline, default Home Assistant."
+        },
+        "color": {
+          "name": "Color",
+          "description": "Accent color as hex, e.g. #e8c04a."
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Seconds on screen."
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Only this TV (default: all)."
+        }
+      }
+    }
+  }
+}

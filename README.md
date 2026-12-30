@@ -1,0 +1,62 @@
+# Quiet Home for Home Assistant
+
+<a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
+<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.1.0"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
+<a href="https://ko-fi.com/mb26dev"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+
+Your Samsung TV as a device in Home Assistant. Works with TVs running [Quiet Home](https://github.com/mb26-dev/quiet-tizen-glasshouse), the home screen replacement for Samsung Tizen TVs.
+
+## What you get
+
+- **Sensors:** what is on screen (Quiet Home or which HDMI input), system load, memory, swap, free storage, Wi-Fi signal, Quiet Home memory, last boot.
+- **Binary sensors:** Quiet Home in front, screensaver running, the TV's own link to Home Assistant.
+- **Controls:** input select (Quiet Home and your HDMI devices), volume and brightness sliders.
+- **Buttons:** show Quiet Home, start the screensaver, show the cameras, test popup, reload the dashboard, restart Quiet Home.
+- **Service `quiet_home.notify`:** a popup over whatever is on screen, also over HDMI inputs and apps.
+
+```yaml
+action: quiet_home.notify
+data:
+  title: Doorbell
+  message: Someone is at the door
+  color: "#e8c04a"
+  duration: 20
+```
+
+## Requirements
+
+- A Samsung TV with Quiet Home (needs root once during install, see the Quiet Home repo).
+- `lan_key` set in the TV's `quiet-home-ha.json` (at least 16 characters). Quiet Home then listens on port 8140.
+- Home Assistant must reach the TV on that port. If the TV sits in its own network, allow Home Assistant → TV:8140 in your firewall.
+
+## Installation
+
+### HACS (recommended)
+
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=mb26-dev&repository=ha-quiet-home&category=integration)
+
+1. Open **HACS** in Home Assistant, search for **Quiet Home** and install it.
+2. Restart Home Assistant.
+3. **Settings → Devices & services → Add integration → Quiet Home**, enter the TV address and the LAN key.
+
+<details>
+<summary>Not showing up in HACS yet? Add it as a custom repository</summary>
+
+1. HACS → ⋮ → **Custom repositories** → add `https://github.com/mb26-dev/ha-quiet-home`, type **Integration**.
+2. Install **Quiet Home** and restart Home Assistant.
+
+</details>
+
+### Manual
+
+Copy `custom_components/quiet_home` into your `config/custom_components/` folder and restart Home Assistant.
+
+## Notes
+
+- While the TV is off or asleep the entities are unavailable, they come back on their own.
+- Volume and brightness are set through Quiet Home directly. For remote keys and power use Home Assistant's own Samsung Smart TV integration next to this one.
+
+## License
+
+MIT

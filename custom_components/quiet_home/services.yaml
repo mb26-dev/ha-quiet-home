@@ -1,0 +1,27 @@
+notify:
+  fields:
+    message:
+      required: true
+      example: "Someone is at the door"
+      selector:
+        text:
+          multiline: true
+    title:
+      example: "Doorbell"
+      selector:
+        text:
+    color:
+      example: "#e8c04a"
+      selector:
+        text:
+    duration:
+      example: 15
+      selector:
+        number:
+          min: 3
+          max: 300
+          unit_of_measurement: s
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: quiet_home
