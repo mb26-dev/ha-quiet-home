@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg" alt="HACS Default"></a>
-<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.2.1"></a>
+<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.2.2"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
 <a href="https://ko-fi.com/mb26dev"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
@@ -13,11 +13,25 @@ Your Samsung TV as a device in Home Assistant. Works with TVs running [Quiet Hom
 
 ## 📸 Screenshots
 
+### In Home Assistant
+
 | Controls | Diagnostics |
 |---|---|
 | <img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/controls.png" width="520" alt="Controls"> | <img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/diagnostics.png" width="300" alt="Diagnostics"> |
 
-The TV side (dashboard, screensaver, phone web page) is shown in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse).
+### On the TV
+
+Quiet Home turns the Samsung home screen into a Home Assistant dashboard. This integration is the Home Assistant side of it.
+
+<img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/dashboard.jpg" width="860" alt="TV dashboard">
+
+| Question from Home Assistant, answered with the remote | Screensaver |
+|---|---|
+| <img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/tv-question.jpg" width="420" alt="Question on the TV"> | <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/screensaver.jpg" width="420" alt="Screensaver"> |
+
+| Phone web page | |
+|---|---|
+| <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/web-phone.jpg" width="260" alt="Phone web page"> | Dashboard with live data from Home Assistant, doorbell camera popup, questions with answers, quick controls for lights and AC over any input, sleep timer, photo screensaver and a phone web page with remote, apps and metrics. More in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse). |
 
 ## What you get
 
