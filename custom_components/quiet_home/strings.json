@@ -65,6 +65,15 @@
       },
       "last_boot": {
         "name": "Last boot"
+      },
+      "soc_temperature": {
+        "name": "Chip temperature"
+      },
+      "apps_in_memory": {
+        "name": "Apps in memory"
+      },
+      "sleep_left": {
+        "name": "Sleep timer left"
       }
     },
     "binary_sensor": {
@@ -96,11 +105,30 @@
       },
       "restart": {
         "name": "Restart Quiet Home"
+      },
+      "quick_controls": {
+        "name": "Quick controls"
+      },
+      "test_doorbell": {
+        "name": "Test doorbell"
+      },
+      "test_question": {
+        "name": "Test question"
       }
     },
     "select": {
       "input": {
         "name": "Input"
+      },
+      "sleep_timer": {
+        "name": "Sleep timer",
+        "state": {
+          "off": "Off",
+          "30": "30 min",
+          "60": "60 min",
+          "90": "90 min",
+          "120": "120 min"
+        }
       }
     },
     "number": {
@@ -136,6 +164,66 @@
         "config_entry_id": {
           "name": "TV",
           "description": "Only this TV (default: all)."
+        }
+      }
+    },
+    "ask": {
+      "name": "Ask on the TV",
+      "description": "Shows a question with up to three answers. The answer arrives as the event quiet_home_answer.",
+      "fields": {
+        "message": {
+          "name": "Message",
+          "description": "Question text"
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading"
+        },
+        "id": {
+          "name": "ID",
+          "description": "Comes back with the answer"
+        },
+        "actions": {
+          "name": "Answers",
+          "description": "List of id and title"
+        },
+        "color": {
+          "name": "Color",
+          "description": "Accent colour"
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "After this the answer is timeout"
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Only this TV"
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Show camera on the TV",
+      "description": "Shows a camera picture over everything, e.g. when the doorbell rings.",
+      "fields": {
+        "camera": {
+          "name": "Camera",
+          "description": "go2rtc stream or camera. entity; empty = doorbell_camera"
+        },
+        "title": {
+          "name": "Title",
+          "description": "Heading"
+        },
+        "message": {
+          "name": "Message",
+          "description": "Text top right"
+        },
+        "duration": {
+          "name": "Duration",
+          "description": "Seconds"
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Only this TV"
         }
       }
     }

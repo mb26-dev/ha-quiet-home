@@ -76,5 +76,9 @@ class QuietHomeConfigFlow(ConfigFlow, domain=DOMAIN):
             user_input[CONF_HOST] = user_input[CONF_HOST].strip()
             errors, _state = await self._check(user_input)
             if not errors:
-                return self.async_update_reload_and_abort(entry, data=user_input)
+                unique_id = f"{user_input[CONF_HOST]}:{user_input[CONF_PORT]}"
+                if unique_id != entry.unique_id:
+                    await self.async_set_unique_id(unique_id)
+                    self._abort_if_unique_id_configured()
+                return self.async_update_reload_and_abort(entry, unique_id=unique_id, data=user_input)
         return self.async_show_form(step_id="reconfigure", data_schema=_schema(user_input or entry.data), errors=errors)

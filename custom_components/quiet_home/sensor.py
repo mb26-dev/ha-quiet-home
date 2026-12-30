@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
-from homeassistant.const import PERCENTAGE, SIGNAL_STRENGTH_DECIBELS_MILLIWATT, EntityCategory, UnitOfInformation
+from homeassistant.const import PERCENTAGE, SIGNAL_STRENGTH_DECIBELS_MILLIWATT, EntityCategory, UnitOfInformation, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.util import dt as dt_util
@@ -42,6 +42,7 @@ def _boot(d: dict[str, Any]) -> datetime | None:
 @dataclass(frozen=True, kw_only=True)
 class QhSensorDescription(SensorEntityDescription):
     value: Callable[[dict[str, Any]], Any]
+    attrs: Callable[[dict[str, Any]], dict[str, Any]] | None = None
 
 
 SENSORS: tuple[QhSensorDescription, ...] = (
@@ -76,6 +77,20 @@ SENSORS: tuple[QhSensorDescription, ...] = (
         suggested_display_precision=0, value=lambda d: (d.get("qh") or {}).get("rss"),
     ),
     QhSensorDescription(
+        key="soc_temperature", native_unit_of_measurement=UnitOfTemperature.CELSIUS, device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT, entity_category=EntityCategory.DIAGNOSTIC, suggested_display_precision=0,
+        value=lambda d: (d.get("tv") or {}).get("temp") or None,
+    ),
+    QhSensorDescription(
+        key="apps_in_memory", icon="mdi:application-outline", state_class=SensorStateClass.MEASUREMENT, entity_category=EntityCategory.DIAGNOSTIC,
+        value=lambda d: len((d.get("tv") or {}).get("running") or []),
+        attrs=lambda d: {"apps": [a.get("name") for a in (d.get("tv") or {}).get("running") or []]},
+    ),
+    QhSensorDescription(
+        key="sleep_left", icon="mdi:timer-sand", native_unit_of_measurement=UnitOfTime.MINUTES,
+        value=lambda d: (d.get("sleep") or {}).get("left") if (d.get("sleep") or {}).get("on") else 0,
+    ),
+    QhSensorDescription(
         key="last_boot", device_class=SensorDeviceClass.TIMESTAMP, entity_category=EntityCategory.DIAGNOSTIC, value=_boot,
     ),
 )
@@ -98,4 +113,13 @@ class QuietHomeSensor(QuietHomeEntity, SensorEntity):
         try:
             return self.entity_description.value(self.coordinator.data or {})
         except (KeyError, TypeError, IndexError, ZeroDivisionError):
+            return None
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        if self.entity_description.attrs is None:
+            return None
+        try:
+            return self.entity_description.attrs(self.coordinator.data or {})
+        except (KeyError, TypeError):
             return None

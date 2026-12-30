@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg" alt="HACS Default"></a>
-<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.1.0"></a>
+<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.2.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
 <a href="https://ko-fi.com/mb26dev"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
@@ -21,11 +21,13 @@ The TV side (dashboard, screensaver, phone web page) is shown in the [Quiet Home
 
 ## What you get
 
-- **Sensors:** what is on screen (Quiet Home or which HDMI input), system load, memory, swap, free storage, Wi-Fi signal, Quiet Home memory, last boot.
+- **Sensors:** what is on screen (Quiet Home or which HDMI input), system load, memory, swap, free storage, Wi-Fi signal, chip temperature, apps in memory, Quiet Home memory, sleep timer, last boot.
 - **Binary sensors:** Quiet Home in front, screensaver running, the TV's own link to Home Assistant.
-- **Controls:** input select (Quiet Home and your HDMI devices), volume and brightness sliders.
-- **Buttons:** show Quiet Home, start the screensaver, show the cameras, test popup, reload the dashboard, restart Quiet Home.
+- **Controls:** input select (Quiet Home and your HDMI devices, hidden inputs left out), sleep timer (30 to 120 min), volume and brightness sliders.
+- **Buttons:** show Quiet Home, start the screensaver, show the cameras, quick controls, test doorbell, test question, test popup, reload the dashboard, restart Quiet Home.
 - **Service `quiet_home.notify`:** a popup over whatever is on screen, also over HDMI inputs and apps.
+- **Service `quiet_home.ask`:** a question with up to three answers. Answer with OK on the remote or on the phone page; Home Assistant gets the event `quiet_home_answer`.
+- **Service `quiet_home.show_camera`:** a live camera picture over everything, for example when the doorbell rings (a go2rtc stream or a `camera.` entity).
 
 ```yaml
 action: quiet_home.notify
@@ -34,6 +36,39 @@ data:
   message: Someone is at the door
   color: "#e8c04a"
   duration: 20
+```
+
+```yaml
+# ask, then react to the answer
+action: quiet_home.ask
+data:
+  id: laundry_light
+  title: Laundry is done
+  message: Turn on the bathroom light?
+  actions:
+    - id: "yes"
+      title: "Yes"
+    - id: "no"
+      title: "No"
+---
+triggers:
+  - trigger: event
+    event_type: quiet_home_answer
+    event_data:
+      id: laundry_light
+      action: "yes"
+actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.bathroom
+```
+
+```yaml
+action: quiet_home.show_camera
+data:
+  camera: front_door
+  title: Doorbell
+  duration: 30
 ```
 
 ## Requirements

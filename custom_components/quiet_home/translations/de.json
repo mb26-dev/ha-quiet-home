@@ -65,6 +65,15 @@
       },
       "last_boot": {
         "name": "Letzter Start"
+      },
+      "soc_temperature": {
+        "name": "Chip-Temperatur"
+      },
+      "apps_in_memory": {
+        "name": "Apps im Speicher"
+      },
+      "sleep_left": {
+        "name": "Sleep-Timer Rest"
       }
     },
     "binary_sensor": {
@@ -96,11 +105,30 @@
       },
       "restart": {
         "name": "Quiet Home neu starten"
+      },
+      "quick_controls": {
+        "name": "Schnellschalter"
+      },
+      "test_doorbell": {
+        "name": "Klingel testen"
+      },
+      "test_question": {
+        "name": "Frage testen"
       }
     },
     "select": {
       "input": {
         "name": "Eingang"
+      },
+      "sleep_timer": {
+        "name": "Sleep-Timer",
+        "state": {
+          "off": "Aus",
+          "30": "30 min",
+          "60": "60 min",
+          "90": "90 min",
+          "120": "120 min"
+        }
       }
     },
     "number": {
@@ -136,6 +164,66 @@
         "config_entry_id": {
           "name": "TV",
           "description": "Nur dieser TV (Standard: alle)."
+        }
+      }
+    },
+    "ask": {
+      "name": "Frage auf dem TV",
+      "description": "Zeigt eine Frage mit bis zu drei Antworten. Die Antwort kommt als Ereignis quiet_home_answer.",
+      "fields": {
+        "message": {
+          "name": "Nachricht",
+          "description": "Text der Frage"
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Überschrift"
+        },
+        "id": {
+          "name": "ID",
+          "description": "Kommt mit der Antwort zurück"
+        },
+        "actions": {
+          "name": "Antworten",
+          "description": "Liste mit id und title"
+        },
+        "color": {
+          "name": "Farbe",
+          "description": "Akzentfarbe"
+        },
+        "timeout": {
+          "name": "Zeitlimit",
+          "description": "Danach kommt die Antwort timeout"
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Nur dieser TV"
+        }
+      }
+    },
+    "show_camera": {
+      "name": "Kamera auf dem TV",
+      "description": "Zeigt ein Kamerabild über allem, z. B. bei der Klingel.",
+      "fields": {
+        "camera": {
+          "name": "Kamera",
+          "description": "go2rtc-Stream oder camera.-Entity; leer = doorbell_camera"
+        },
+        "title": {
+          "name": "Titel",
+          "description": "Überschrift"
+        },
+        "message": {
+          "name": "Nachricht",
+          "description": "Text oben rechts"
+        },
+        "duration": {
+          "name": "Dauer",
+          "description": "Sekunden"
+        },
+        "config_entry_id": {
+          "name": "TV",
+          "description": "Nur dieser TV"
         }
       }
     }

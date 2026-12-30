@@ -40,23 +40,41 @@ NOTIFY_SCHEMA = vol.Schema(
     }
 )
 
+ASK_SCHEMA = vol.Schema(
+    {
+        vol.Required(ATTR_MESSAGE): cv.string,
+        vol.Optional(ATTR_TITLE): cv.string,
+        vol.Optional("id"): cv.string,
+        vol.Optional("actions"): vol.All(cv.ensure_list, [vol.Any(cv.string, {vol.Required("id"): cv.string, vol.Optional("title"): cv.string})], vol.Length(min=1, max=3)),
+        vol.Optional(ATTR_COLOR): cv.string,
+        vol.Optional("timeout"): vol.All(vol.Coerce(int), vol.Range(min=10, max=600)),
+        vol.Optional("config_entry_id"): cv.string,
+    }
+)
+
+CAMERA_SCHEMA = vol.Schema(
+    {
+        vol.Optional("camera"): cv.string,
+        vol.Optional(ATTR_TITLE): cv.string,
+        vol.Optional(ATTR_MESSAGE): cv.string,
+        vol.Optional(ATTR_DURATION): vol.All(vol.Coerce(int), vol.Range(min=5, max=180)),
+        vol.Optional("config_entry_id"): cv.string,
+    }
+)
+
 type QuietHomeConfigEntry = ConfigEntry[QuietHomeCoordinator]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Register the notify service once."""
 
-    async def _notify(call: ServiceCall) -> None:
+    async def _send(call: ServiceCall, payload: dict[str, Any]) -> None:
         entries = hass.config_entries.async_loaded_entries(DOMAIN)
         wanted = call.data.get("config_entry_id")
         if wanted:
             entries = [e for e in entries if e.entry_id == wanted]
         if not entries:
             raise HomeAssistantError("No Quiet Home TV is set up")
-        payload: dict[str, Any] = {"message": call.data[ATTR_MESSAGE]}
-        for key in (ATTR_TITLE, ATTR_COLOR, ATTR_DURATION):
-            if key in call.data:
-                payload[key] = call.data[key]
         errors = []
         for entry in entries:
             try:
@@ -66,7 +84,32 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         if errors and len(errors) == len(entries):
             raise HomeAssistantError("TV not reachable: " + "; ".join(errors))
 
+    async def _notify(call: ServiceCall) -> None:
+        payload: dict[str, Any] = {"message": call.data[ATTR_MESSAGE]}
+        for key in (ATTR_TITLE, ATTR_COLOR, ATTR_DURATION):
+            if key in call.data:
+                payload[key] = call.data[key]
+        await _send(call, payload)
+
+    async def _ask(call: ServiceCall) -> None:
+        actions = [a if isinstance(a, dict) else {"id": a, "title": a} for a in call.data.get("actions") or ["Yes", "No"]]
+        payload: dict[str, Any] = {"type": "question", "message": call.data[ATTR_MESSAGE], "id": call.data.get("id", "question"),
+                                   "actions": [{"id": a["id"], "title": a.get("title", a["id"])} for a in actions]}
+        for key in (ATTR_TITLE, ATTR_COLOR, "timeout"):
+            if key in call.data:
+                payload[key] = call.data[key]
+        await _send(call, payload)
+
+    async def _camera(call: ServiceCall) -> None:
+        payload: dict[str, Any] = {"type": "doorbell"}
+        for key in ("camera", ATTR_TITLE, ATTR_MESSAGE, ATTR_DURATION):
+            if key in call.data:
+                payload[key] = call.data[key]
+        await _send(call, payload)
+
     hass.services.async_register(DOMAIN, SERVICE_NOTIFY, _notify, schema=NOTIFY_SCHEMA)
+    hass.services.async_register(DOMAIN, "ask", _ask, schema=ASK_SCHEMA)
+    hass.services.async_register(DOMAIN, "show_camera", _camera, schema=CAMERA_SCHEMA)
     return True
 
 

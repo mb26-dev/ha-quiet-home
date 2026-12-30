@@ -25,3 +25,64 @@ notify:
       selector:
         config_entry:
           integration: quiet_home
+
+ask:
+  fields:
+    message:
+      required: true
+      example: "The washing machine is done. Turn on the bathroom light?"
+      selector:
+        text:
+          multiline: true
+    title:
+      example: "Laundry"
+      selector:
+        text:
+    id:
+      example: "laundry_light"
+      selector:
+        text:
+    actions:
+      example: '[{"id": "yes", "title": "Yes"}, {"id": "no", "title": "No"}]'
+      selector:
+        object:
+    color:
+      selector:
+        text:
+    timeout:
+      example: 60
+      selector:
+        number:
+          min: 10
+          max: 600
+          unit_of_measurement: s
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: quiet_home
+
+show_camera:
+  fields:
+    camera:
+      example: "front_door"
+      selector:
+        text:
+    title:
+      example: "Doorbell"
+      selector:
+        text:
+    message:
+      example: "Someone is at the door"
+      selector:
+        text:
+    duration:
+      example: 30
+      selector:
+        number:
+          min: 5
+          max: 180
+          unit_of_measurement: s
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: quiet_home
