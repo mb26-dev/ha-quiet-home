@@ -35,13 +35,29 @@ Quiet Home turns the Samsung home screen into a Home Assistant dashboard. This i
 
 ## What you get
 
-- **Sensors:** what is on screen (Quiet Home or which HDMI input), system load, memory, swap, free storage, Wi-Fi signal, chip temperature, apps in memory, Quiet Home memory, sleep timer, last boot.
-- **Binary sensors:** Quiet Home in front, screensaver running, the TV's own link to Home Assistant.
-- **Controls:** input select (Quiet Home and your HDMI devices, hidden inputs left out), sleep timer (30 to 120 min), volume and brightness sliders.
+- **Sensors:** what is on screen (Quiet Home or which HDMI input), processor use and each CPU core with its clock, system load, memory, swap, storage used and free, Wi-Fi signal, chip temperature, apps in memory, Quiet Home memory, sleep timer, last boot.
+- **Binary sensors:** Quiet Home in front, screensaver running, the TV's link to Home Assistant, Home Assistant events live, and **Firmware update downloaded**.
+- **Controls:** input select (Quiet Home and your HDMI devices, hidden inputs left out), background (time of day, my photo, my photos in rotation, black), screensaver delay (2 to 30 min or off), evening dimming switch, sleep timer (30 to 120 min), volume and brightness sliders.
 - **Buttons:** show Quiet Home, start the screensaver, show the cameras, quick controls, test doorbell, test question, test popup, reload the dashboard, restart Quiet Home.
 - **Service `quiet_home.notify`:** a popup over whatever is on screen, also over HDMI inputs and apps.
 - **Service `quiet_home.ask`:** a question with up to three answers. Answer with OK on the remote or on the phone page; Home Assistant gets the event `quiet_home_answer`.
 - **Service `quiet_home.show_camera`:** a live camera picture over everything, for example when the doorbell rings (a go2rtc stream or a `camera.` entity).
+
+### Firmware guard
+
+A rooted TV loses root and Quiet Home when it installs a Samsung firmware update. `binary_sensor.<tv>_firmware_update_downloaded` turns on as soon as the TV has downloaded one on its own, so you can react before it is installed:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.samsung_tv_firmware_update_downloaded
+    to: "on"
+actions:
+  - action: notify.mobile_app_your_phone
+    data:
+      title: Samsung TV downloaded a firmware update
+      message: Do not install it, it would remove root and Quiet Home.
+```
 
 ```yaml
 action: quiet_home.notify

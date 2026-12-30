@@ -74,6 +74,15 @@
       },
       "sleep_left": {
         "name": "Sleep timer left"
+      },
+      "cpu": {
+        "name": "Processor"
+      },
+      "storage_used": {
+        "name": "Storage used"
+      },
+      "core": {
+        "name": "Core {n}"
       }
     },
     "binary_sensor": {
@@ -85,6 +94,12 @@
       },
       "ha_link": {
         "name": "Home Assistant link"
+      },
+      "ha_events": {
+        "name": "Home Assistant events"
+      },
+      "firmware_update": {
+        "name": "Firmware update downloaded"
       }
     },
     "button": {
@@ -129,6 +144,26 @@
           "90": "90 min",
           "120": "120 min"
         }
+      },
+      "background": {
+        "name": "Background",
+        "state": {
+          "auto": "Time of day",
+          "photo": "My photo",
+          "shuffle": "My photos",
+          "black": "Black"
+        }
+      },
+      "screensaver_delay": {
+        "name": "Screensaver after",
+        "state": {
+          "off": "Off",
+          "2": "2 min",
+          "5": "5 min",
+          "10": "10 min",
+          "15": "15 min",
+          "30": "30 min"
+        }
       }
     },
     "number": {
@@ -137,6 +172,11 @@
       },
       "brightness": {
         "name": "Brightness"
+      }
+    },
+    "switch": {
+      "evening_dimming": {
+        "name": "Evening dimming"
       }
     }
   },
