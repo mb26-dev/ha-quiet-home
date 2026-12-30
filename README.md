@@ -34,6 +34,14 @@ data:
 - `lan_key` set in the TV's `quiet-home-ha.json` (at least 16 characters). Quiet Home then listens on port 8140.
 - Home Assistant must reach the TV on that port. If the TV sits in its own network, allow Home Assistant → TV:8140 in your firewall.
 
+## Testers wanted
+
+Quiet Home is tested on a Samsung UA75BU8100 (2022, Tizen 6.5). Quiet Tizen also runs on newer Tizen versions, so Quiet Home most likely does too, but I can only test on what I have. If you try it on another model, please open an issue with your model, Tizen version and what worked or did not.
+
+| Model | Year | Tizen | Status |
+|---|---|---|---|
+| UA75BU8100 | 2022 | 6.5 | works |
+
 ## Installation
 
 ### HACS (recommended)
