@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/logo.png" width="128" alt="Quiet Home logo"></p>
+
 # Quiet Home for Home Assistant
 
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
