@@ -57,6 +57,14 @@ Copy `custom_components/quiet_home` into your `config/custom_components/` folder
 - While the TV is off or asleep the entities are unavailable, they come back on their own.
 - Volume and brightness are set through Quiet Home directly. For remote keys and power use Home Assistant's own Samsung Smart TV integration next to this one.
 
+## Credits
+
+Thanks to the projects behind this:
+
+- [Glasshouse](https://github.com/rorygallagher2024/glasshouse) by Rory Gallagher, whose LG TV integration inspired the TV as a Home Assistant device.
+- [Quiet Tizen](https://github.com/jss8649/quiet-tizen) and [Opt-quiet-tizen](https://github.com/minicmExtreme9/Opt-quiet-tizen), the Samsung launcher Quiet Home is built on.
+- [Lumen](https://github.com/itsjustdeepred/lumen) for ideas on the TV side.
+
 ## License
 
 MIT
