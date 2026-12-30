@@ -1,11 +1,13 @@
 <p align="center"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/images/logo.png" width="128" alt="Quiet Home logo"></p>
 
-# Quiet Home for Home Assistant
+<h1 align="center">Quiet Home for Home Assistant</h1>
 
+<p align="center">
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg" alt="HACS Custom"></a>
 <a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.1.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
 <a href="https://ko-fi.com/mb26dev"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
+</p>
 
 Your Samsung TV as a device in Home Assistant. Works with TVs running [Quiet Home](https://github.com/mb26-dev/quiet-tizen-glasshouse), the home screen replacement for Samsung Tizen TVs.
 
