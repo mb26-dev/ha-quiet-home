@@ -4,7 +4,7 @@
 
 <p align="center">
 <a href="https://github.com/hacs/integration"><img src="https://img.shields.io/badge/HACS-Default-41BDF5.svg" alt="HACS Default"></a>
-<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.2.2"></a>
+<a href="https://github.com/mb26-dev/ha-quiet-home/releases"><img src="https://raw.githubusercontent.com/mb26-dev/ha-quiet-home/main/.github/badge-release.svg" alt="Release v0.3.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT"></a>
 <a href="https://ko-fi.com/mb26dev"><img src="https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </p>
@@ -31,7 +31,7 @@ Quiet Home turns the Samsung home screen into a Home Assistant dashboard. This i
 
 | Phone web page | |
 |---|---|
-| <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/web-phone-2026-12.jpg" width="260" alt="Phone web page"> | Dashboard with live data from Home Assistant, doorbell camera popup, questions with answers, quick controls for lights and AC over any input, sleep timer, photo screensaver and a phone web page with remote, apps and metrics. More in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse). |
+| <img src="https://raw.githubusercontent.com/mb26-dev/quiet-tizen-glasshouse/main/images/web-phone-2026-12b.jpg" width="260" alt="Phone web page"> | Dashboard with live data from Home Assistant, doorbell camera popup, questions with answers, quick controls for lights and AC over any input, sleep timer, photo screensaver and a phone web page with remote, apps and metrics. More in the [Quiet Home repo](https://github.com/mb26-dev/quiet-tizen-glasshouse). |
 
 ## What you get
 
